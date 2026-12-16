@@ -17,8 +17,6 @@ Exact checks stay strictly in plain code.
 import logging
 from typing import Dict, Any, List, Optional
 from datetime import date
-from langchain_core.messages import HumanMessage
-from langchain_groq import ChatGroq
 
 from app.config import settings
 from app.tools.check_legit import check_file_legit
@@ -33,6 +31,9 @@ async def rewrite_reason_with_llm(raw_reason: str) -> str:
         return raw_reason
 
     try:
+        from langchain_core.messages import HumanMessage
+        from langchain_groq import ChatGroq
+
         llm = ChatGroq(
             model=settings.GROQ_MODEL,
             groq_api_key=settings.GROQ_API_KEY,
