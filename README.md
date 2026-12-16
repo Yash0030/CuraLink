@@ -177,6 +177,11 @@ npm run dev
 ```
 Open **http://localhost:5173** in your browser.
 
+### 5. Docker Compose (Backend + Postgres)
+```bash
+docker compose up --build
+```
+
 ---
 
 ## 🧪 Testing
@@ -195,3 +200,9 @@ python -m pytest backend/tests -v
 - **Ephemeral Credentials**: Lab portal login passwords provided during collection runs exist solely in transient memory during fetch worker execution and are immediately purged once the collection completes or is cancelled.
 - **Isolated User Storage**: All runs, staged files, custom lab portals, and timeline records are strictly scoped to the authenticated user.
 - **Cryptographic Verification**: Every document ingested is tagged with its SHA-256 checksum to guarantee data integrity across storage and retrieval.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
