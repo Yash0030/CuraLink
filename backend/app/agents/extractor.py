@@ -14,13 +14,11 @@ Strategy:
    Invented values not found in the raw text are dropped.
 """
 
-import re
+from datetime import date, datetime
 import json
 import logging
-from datetime import date, datetime
-from typing import Dict, Any, Optional, Tuple
-from langchain_core.messages import SystemMessage, HumanMessage
-from langchain_groq import ChatGroq
+import re
+from typing import Any, Dict, Optional, Tuple
 
 from app.config import settings
 from app.tools.pdf_tools import read_pdf_text
@@ -124,6 +122,9 @@ async def extract_with_llm(raw_text: str) -> Dict[str, Any]:
         return {}
 
     try:
+        from langchain_core.messages import HumanMessage
+        from langchain_groq import ChatGroq
+
         llm = ChatGroq(
             model=settings.GROQ_MODEL,
             groq_api_key=settings.GROQ_API_KEY,
